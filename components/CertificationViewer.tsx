@@ -16,6 +16,9 @@ export default function CertificationViewer({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  const imageSrc = encodeURI(`${basePath}${image}`);
+
   const openModal = () => {
     dialogRef.current?.showModal();
   };
@@ -37,10 +40,11 @@ export default function CertificationViewer({
       >
         <div className={styles.preview}>
           <Image
-            src={encodeURI(image)}
+            src={imageSrc}
             alt=""
             fill
             sizes="(max-width: 600px) 100vw, 320px"
+            unoptimized
           />
         </div>
 
@@ -73,7 +77,7 @@ export default function CertificationViewer({
 
           <div className={styles.fullImage}>
             <Image
-              src={encodeURI(image)}
+              src={imageSrc}
               alt={`Certification : ${title}`}
               fill
               sizes="100vw"
